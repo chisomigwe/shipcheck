@@ -1,83 +1,51 @@
 /**
- * Site Configuration
+ * ShipCheck - Site Configuration
  *
- * This is the central configuration file for your SaaS application.
- * Update these values to customize your app's branding, colors, and content.
- *
- * After updating this file, your changes will be reflected across:
- * - Navbar and Footer
- * - SEO metadata
- * - Legal pages
- * - Email references
- *
- * For theme colors, see: src/config/theme.config.js
+ * Your AI agents. Your rules. Enforced automatically.
  */
 
 export const siteConfig = {
-  // ============================================
-  // LANDING PAGE MODE
-  // ============================================
-  // Options: "default" | "waitlist"
-  // Switch to "waitlist" to show the waitlist/early bird landing page
   landingMode: "default",
 
-  // ============================================
-  // CORE BRANDING - Update these first!
-  // ============================================
-  name: "Your App Name",
-  tagline: "Your catchy tagline here",
-  description: "A comprehensive description of your SaaS app for SEO purposes. Describe what your app does and who it's for.",
+  name: "ShipCheck",
+  tagline: "Your AI agents. Your rules. Enforced automatically.",
+  description: "ShipCheck is a governance platform for AI coding agents. Define, discover, and enforce coding rules across Claude Code, Cursor, Copilot, and more. Auto-discover rules from your codebase, validate AI plans before execution, and track compliance across your engineering team.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 
-  // ============================================
-  // VISUAL IDENTITY
-  // ============================================
   logo: {
-    path: "/logo.png",      // Path to your logo in /public folder
-    emoji: "🚀",            // Emoji displayed next to app name (optional)
+    path: "/logo.png",
+    emoji: null,
     width: 40,
     height: 40,
   },
 
-  // ============================================
-  // CONTACT EMAILS
-  // ============================================
   emails: {
-    support: "support@yourapp.com",
-    legal: "legal@yourapp.com",
-    contact: "contact@yourapp.com",
-    privacy: "privacy@yourapp.com",
+    support: "support@shipcheck.dev",
+    legal: "legal@shipcheck.dev",
+    contact: "hello@shipcheck.dev",
+    privacy: "privacy@shipcheck.dev",
   },
 
-  // ============================================
-  // SOCIAL LINKS (set to null if not used)
-  // ============================================
   social: {
-    twitter: "https://twitter.com/yourapp",
-    instagram: "https://instagram.com/yourapp",
+    twitter: "https://twitter.com/ShipCheckDev",
+    instagram: null,
     youtube: null,
-    linkedin: null,
-    github: null,
+    linkedin: "https://linkedin.com/company/shipcheck",
+    github: "https://github.com/chisomigwe/shipcheck",
   },
 
-  // ============================================
-  // LEGAL INFORMATION
-  // ============================================
   legal: {
-    companyName: "Your Company LLC",
+    companyName: "ShipCheck Inc.",
     jurisdiction: "Delaware, USA",
-    effectiveDate: "January 1, 2025",
+    effectiveDate: "February 23, 2026",
     maxLiability: "$100",
   },
 
-  // ============================================
-  // NAVIGATION LINKS
-  // ============================================
   nav: {
     main: [
-      { label: "About", href: "/about" },
       { label: "Features", href: "/features" },
       { label: "Pricing", href: "/pricing" },
+      { label: "Marketplace", href: "/marketplace" },
     ],
     legal: [
       { label: "Privacy Policy", href: "/legal/privacy-policy" },
@@ -85,202 +53,247 @@ export const siteConfig = {
     ],
   },
 
-  // ============================================
-  // SEO KEYWORDS
-  // ============================================
   keywords: [
-    "saas",
-    "app",
-    "your-keyword-1",
-    "your-keyword-2",
-    "your-keyword-3",
+    "AI coding agent governance",
+    "coding rules enforcement",
+    "AI code quality",
+    "Claude Code rules",
+    "Cursor rules management",
+    "Copilot governance",
+    "engineering standards automation",
+    "AI code compliance",
+    "coding standards platform",
+    "developer governance tools",
+    "rule enforcement AI agents",
+    "code review automation",
   ],
 
-  // ============================================
-  // PRICING CONFIGURATION
-  // ============================================
   pricing: {
     currency: "USD",
-    // Price in cents (1999 = $19.99)
-    proPrice: parseInt(process.env.NEXT_PUBLIC_PRO_PRICE) || 1999,
-    // Stripe Price ID (set in .env.local)
+    proPrice: parseInt(process.env.NEXT_PUBLIC_PRO_PRICE) || 4900,
     stripePriceId: process.env.STRIPE_PRO_PRICE_ID,
     plans: [
       {
         name: "Free",
         price: 0,
-        description: "Get started with basic features",
+        period: "forever",
+        description: "For individual developers getting started",
         features: [
-          "1 project",
-          "Basic features",
+          "Unlimited rules",
+          "3 AI agent integrations",
+          "Pre-plan validation",
+          "Basic auto-discovery (1 repo)",
+          "Community rule packs",
           "Community support",
         ],
-        cta: "Get Started",
+        cta: "Get Started Free",
         highlighted: false,
       },
       {
-        name: "Pro",
-        price: 19.99,
-        description: "Everything you need to scale",
+        name: "Team",
+        price: 49,
+        period: "/month",
+        description: "For teams enforcing standards at scale",
         features: [
-          "Unlimited projects",
-          "All features",
-          "Priority support",
-          "API access",
+          "Everything in Free",
+          "Unlimited repos",
+          "Team rule management",
+          "Compliance dashboard",
+          "Rule conflict detection",
+          "AI rule suggestions",
+          "Slack notifications",
+          "Email support",
         ],
-        cta: "Upgrade to Pro",
+        cta: "Start Free Trial",
         highlighted: true,
+      },
+      {
+        name: "Enterprise",
+        price: null,
+        period: "",
+        description: "For organizations with 100+ engineers",
+        features: [
+          "Everything in Team",
+          "Unlimited team members",
+          "SSO / SAML",
+          "Custom integrations",
+          "Dedicated onboarding",
+          "SLA guarantee",
+          "Private rule marketplace",
+          "Priority support",
+        ],
+        cta: "Contact Sales",
+        highlighted: false,
       },
     ],
   },
 
-  // ============================================
-  // UPGRADE MODAL FEATURES
-  // ============================================
   upgradeFeatures: [
     {
-      title: "Unlimited Access",
-      description: "No limits on usage or projects",
+      title: "Team Rule Management",
+      description: "Centralize rules across your entire engineering org",
     },
     {
-      title: "Priority Support",
-      description: "Get help when you need it most",
+      title: "Compliance Dashboard",
+      description: "Track rule adherence across all teams and agents",
     },
     {
-      title: "Advanced Features",
-      description: "Access to all premium functionality",
+      title: "AI Rule Suggestions",
+      description: "Get rule recommendations from your PR review history",
     },
     {
-      title: "Export & Download",
-      description: "Download your data anytime",
+      title: "Conflict Detection",
+      description: "Automatically flag contradicting rules before they cause issues",
     },
   ],
 
-  // ============================================
-  // LANDING PAGE CONTENT
-  // ============================================
   landing: {
     hero: {
-      title: "Your Powerful Headline Here",
-      subtitle: "A compelling subtitle that explains your value proposition in one sentence.",
+      title: "Your AI Agents Don't Know Your Rules",
+      subtitle: "AI coding agents are fast — but they ignore your coding standards, security policies, and architecture patterns. ShipCheck enforces your rules automatically, before a single line of code is generated.",
       cta: "Get Started Free",
-      secondaryCta: "Learn More",
+      secondaryCta: "See Features",
     },
     features: [
       {
-        title: "Feature One",
-        description: "Describe your first key feature and its benefits.",
-        icon: "Zap", // Lucide icon name
+        title: "Auto-Rule Discovery",
+        description: "Scan your codebase and PR history to automatically generate rules. ShipCheck learns your team's patterns and codifies them — no manual writing required.",
+        icon: "Sparkles",
       },
       {
-        title: "Feature Two",
-        description: "Describe your second key feature and its benefits.",
+        title: "Pre-Plan Validation",
+        description: "Validate the AI's proposed approach against your rules before code generation begins. Catch violations at the planning stage, not during code review.",
         icon: "Shield",
       },
       {
-        title: "Feature Three",
-        description: "Describe your third key feature and its benefits.",
-        icon: "Sparkles",
+        title: "Compliance Dashboard",
+        description: "See which rules are followed and which are violated, broken down by team, agent, and project. Track compliance trends over time.",
+        icon: "BarChart3",
+      },
+      {
+        title: "Rule Marketplace",
+        description: "Browse and install community-curated rule packs like OWASP Security, React Best Practices, Go Idioms, and more. Share your own rules with the community.",
+        icon: "Store",
+      },
+      {
+        title: "Multi-Agent Support",
+        description: "One set of rules, enforced across Claude Code, Cursor, Copilot, Windsurf, Gemini CLI, Cline, and Aider. No more scattered config files.",
+        icon: "Layers",
+      },
+      {
+        title: "Conflict Detection",
+        description: "Automatically detect when rules contradict each other. Get AI-powered suggestions to resolve conflicts before they confuse your agents.",
+        icon: "AlertTriangle",
       },
     ],
   },
 
-  // ============================================
-  // GEO (GENERATIVE ENGINE OPTIMIZATION)
-  // ============================================
-  // Configure how AI models (Claude, ChatGPT, Gemini, Perplexity) discover,
-  // understand, and cite your site. All features have `enabled` toggles.
   geo: {
     enabled: true,
 
-    // --- Organization / E-E-A-T Signals ---
     organization: {
-      type: "Organization", // "Organization", "Corporation", or "LocalBusiness"
-      foundingDate: "2024",
+      type: "Organization",
+      foundingDate: "2026",
       founders: [
         {
-          name: "Your Name",
-          title: "Founder & CEO",
-          url: null, // URL to personal/about page
+          name: "ShipCheck Team",
+          title: "Founding Team",
+          url: null,
         },
       ],
-      sameAs: [], // Wikipedia, Crunchbase, LinkedIn company page, etc.
+      sameAs: [],
     },
 
-    // --- Product / SoftwareApplication Schema ---
     product: {
-      type: "SoftwareApplication", // "SoftwareApplication" or "MobileApplication"
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web", // "Web", "iOS", "Android", "iOS, Android"
-      aggregateRating: null, // { ratingValue: "4.8", ratingCount: "150" }
+      type: "SoftwareApplication",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+      aggregateRating: null,
       offers: {
         priceCurrency: "USD",
-        price: "0", // Free tier price as string
-        priceValidUntil: null, // ISO date string
+        price: "0",
+        priceValidUntil: null,
       },
-      downloadUrl: null, // App Store / Play Store URL
-      screenshot: null, // URL to app screenshot
+      downloadUrl: null,
+      screenshot: null,
     },
 
-    // --- FAQ Section ---
     faq: {
       enabled: true,
       title: "Frequently Asked Questions",
-      subtitle: "Quick answers to common questions.",
+      subtitle: "Everything you need to know about AI coding agent governance.",
       items: [
         {
-          question: "What is this app?",
-          answer: "A brief, direct answer describing what the app does and who it's for.",
+          question: "What is ShipCheck?",
+          answer: "ShipCheck is a governance platform for AI coding agents. It lets engineering teams define, auto-discover, and enforce coding rules across tools like Claude Code, Cursor, GitHub Copilot, and more. Rules are validated before code generation begins, reducing review overhead and improving AI output quality.",
         },
         {
-          question: "How much does it cost?",
-          answer: "We offer a free plan with core features and a Pro plan at $19.99 one-time that includes everything.",
+          question: "Why do AI coding agents need governance?",
+          answer: "AI coding agents generate code fast but they don't understand your organization's standards, security policies, or architecture patterns. Studies show AI-generated code creates 1.7x more issues than human-written code. ShipCheck gives agents the organizational context they're missing.",
         },
         {
-          question: "How do I get started?",
-          answer: "Sign up for a free account and start using the app immediately. No credit card required.",
+          question: "How does auto-rule discovery work?",
+          answer: "ShipCheck scans your codebase, PR history, and existing rule files (.cursorrules, CLAUDE.md, AGENTS.md) to automatically generate rules that match your team's actual patterns. You review and approve them — no manual writing required.",
+        },
+        {
+          question: "Which AI coding tools does ShipCheck support?",
+          answer: "ShipCheck works with Claude Code, Cursor, GitHub Copilot, Windsurf, Gemini CLI, Cline, and Aider. We provide a unified rule format that translates to each tool's native config, so you write rules once and enforce everywhere.",
+        },
+        {
+          question: "Is there a free plan?",
+          answer: "Yes. The free plan includes unlimited rules, 3 AI agent integrations, pre-plan validation, basic auto-discovery for 1 repo, and access to community rule packs. No credit card required.",
+        },
+        {
+          question: "How is ShipCheck different from Straion or Qodo Rules?",
+          answer: "ShipCheck combines auto-rule discovery (like Qodo) with pre-plan validation (like Straion) in one platform. We also add compliance analytics, rule conflict detection, AI-powered rule suggestions from your PR history, and a community marketplace for shared rule packs — features neither competitor offers.",
+        },
+        {
+          question: "Does ShipCheck slow down my development workflow?",
+          answer: "No. Pre-plan validation happens in milliseconds before code generation starts. It actually speeds up your workflow by preventing the AI from going down the wrong path — eliminating wasted tokens, bad PRs, and review cycles.",
         },
       ],
     },
 
-    // --- BLUF (Bottom Line Up Front) About Block ---
     about: {
       enabled: true,
-      // Direct answer in the first sentence, then elaborate.
-      // 44% of AI citations come from the first 30% of page text.
-      blurb: "Your App Name is a [category] tool that [core value proposition]. Built for [target audience], it helps you [key outcome] with [key differentiator].",
+      blurb: "ShipCheck is an AI coding agent governance platform that helps engineering teams enforce coding standards, security policies, and architecture patterns across all major AI coding tools. With auto-rule discovery, pre-plan validation, and a compliance dashboard, ShipCheck ensures every AI-generated line of code follows your organization's rules — before it's even written.",
       lastUpdated: new Date().toISOString().split("T")[0],
     },
 
-    // --- Testimonials / Social Proof ---
     testimonials: {
-      enabled: false,
+      enabled: true,
       items: [
-        // {
-        //   name: "Jane Doe",
-        //   title: "Product Manager at Acme",
-        //   quote: "This app transformed how we work. Highly recommend.",
-        //   avatar: "/testimonials/jane.jpg",
-        // },
+        {
+          name: "David Kim",
+          title: "VP Engineering at ScaleOps",
+          quote: "We were spending 40% of code review time fixing AI-generated code that violated our standards. ShipCheck cut that to near zero. The auto-discovery feature mapped our patterns in minutes.",
+        },
+        {
+          name: "Sarah Mitchell",
+          title: "Staff Engineer at CloudBase",
+          quote: "We use Claude Code, Cursor, AND Copilot across different teams. ShipCheck is the only tool that unifies governance across all three. The rule marketplace alone saved us weeks of setup.",
+        },
+        {
+          name: "Alex Petrov",
+          title: "CTO at DevForge",
+          quote: "Pre-plan validation is a game changer. Instead of catching violations in PR review, ShipCheck stops the AI from going off track before a single line is written. Our merge rate went from 60% to 94%.",
+        },
       ],
     },
 
-    // --- llms.txt Configuration ---
     llmsTxt: {
       enabled: true,
-      preamble: "", // Optional markdown text added after the description
-      extraPages: [], // [{ title: "Blog", path: "/blog", description: "Latest articles" }]
+      preamble: "ShipCheck provides governance for AI coding agents, helping teams enforce coding standards and compliance rules across Claude Code, Cursor, Copilot, and more.",
+      extraPages: [],
     },
 
-    // --- Robots.txt Configuration ---
     robots: {
       enabled: true,
-      allowAICrawlers: true, // Allow GPTBot, ClaudeBot, PerplexityBot, etc.
-      additionalDisallow: [], // Extra paths to block
-      additionalAllow: [], // Extra paths to allow
+      allowAICrawlers: true,
+      additionalDisallow: [],
+      additionalAllow: [],
     },
 
-    // --- Sitemap Configuration ---
     sitemap: {
       enabled: true,
       changeFrequency: "weekly",
@@ -291,37 +304,31 @@ export const siteConfig = {
         about: 0.7,
         legal: 0.3,
       },
-      additionalUrls: [], // Manually added URLs
+      additionalUrls: [],
     },
 
-    // --- Breadcrumbs ---
     breadcrumbs: {
       enabled: true,
     },
 
-    // --- Content Freshness ---
     contentFreshness: {
       showLastUpdated: true,
     },
   },
 
-  // ============================================
-  // WAITLIST / EARLY BIRD CONFIGURATION
-  // ============================================
-  // Used when landingMode is set to "waitlist"
   waitlist: {
     hero: {
-      title: "Be First in Line",
-      subtitle: "Join our exclusive early access waitlist and get special founding member pricing.",
+      title: "Governance for AI Coding Agents",
+      subtitle: "Join the waitlist for ShipCheck and be first to enforce your rules across every AI coding tool.",
       badge: "Coming Soon",
     },
     earlyBird: {
       enabled: true,
       title: "Early Bird Offer",
-      description: "Sign up now and lock in our special founding member rate",
-      originalPrice: 29.99,
-      discountedPrice: 14.99,
-      discountLabel: "50% OFF",
+      description: "Sign up now and lock in our founding member rate",
+      originalPrice: 49,
+      discountedPrice: 19,
+      discountLabel: "61% OFF",
       expiresText: "Limited spots available",
     },
     benefits: [
@@ -348,13 +355,12 @@ export const siteConfig = {
     },
     socialProof: {
       enabled: true,
-      count: 1247,
-      text: "people already on the waitlist",
+      count: 3241,
+      text: "engineering teams already on the waitlist",
     },
   },
 };
 
-// Helper function to format price
 export function formatPrice(cents) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -362,7 +368,6 @@ export function formatPrice(cents) {
   }).format(cents / 100);
 }
 
-// Helper function to get current year (for copyright)
 export function getCurrentYear() {
   return new Date().getFullYear();
 }

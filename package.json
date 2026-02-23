@@ -1,6 +1,7 @@
 {
-  "name": "saas-template",
-  "version": "0.1.0",
+  "name": "shipcheck",
+  "version": "1.0.0",
+  "description": "Your AI agents. Your rules. Enforced automatically. Governance for AI coding agents.",
   "private": true,
   "type": "module",
   "scripts": {

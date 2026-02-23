@@ -1,9 +1,12 @@
 import Stripe from "stripe";
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+// Guard: only create Stripe client if key exists
+export const stripe = process.env.STRIPE_SECRET_KEY
+  ? new Stripe(process.env.STRIPE_SECRET_KEY)
+  : null;
 
 /**
- * Create a Stripe checkout session for one-time payment
+ * Create a Stripe checkout session for subscription (Team plan)
  */
 export async function createCheckoutSession({
   priceId,
@@ -13,67 +16,16 @@ export async function createCheckoutSession({
   cancelUrl,
   metadata = {},
 }) {
-  const session = await stripe.checkout.sessions.create({
-    mode: "payment",
-    payment_method_types: ["card"],
-    line_items: [
-      {
-        price: priceId,
-        quantity: 1,
-      },
-    ],
-    customer_email: customerEmail,
-    success_url: successUrl,
-    cancel_url: cancelUrl,
-    metadata: {
-      clerkId,
-      ...metadata,
-    },
-  });
-
-  return session;
-}
-
-/**
- * Create a Stripe checkout session for subscription
- */
-export async function createSubscriptionSession({
-  priceId,
-  clerkId,
-  customerEmail,
-  successUrl,
-  cancelUrl,
-  metadata = {},
-}) {
+  if (!stripe) throw new Error("Stripe not configured");
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     payment_method_types: ["card"],
-    line_items: [
-      {
-        price: priceId,
-        quantity: 1,
-      },
-    ],
+    line_items: [{ price: priceId, quantity: 1 }],
     customer_email: customerEmail,
     success_url: successUrl,
     cancel_url: cancelUrl,
-    metadata: {
-      clerkId,
-      ...metadata,
-    },
+    metadata: { clerkId, ...metadata },
   });
-
-  return session;
-}
-
-/**
- * Retrieve a checkout session by ID
- */
-export async function getCheckoutSession(sessionId) {
-  const session = await stripe.checkout.sessions.retrieve(sessionId, {
-    expand: ["line_items", "customer"],
-  });
-
   return session;
 }
 
@@ -81,6 +33,7 @@ export async function getCheckoutSession(sessionId) {
  * Construct and verify Stripe webhook event
  */
 export function constructWebhookEvent(body, signature) {
+  if (!stripe) throw new Error("Stripe not configured");
   return stripe.webhooks.constructEvent(
     body,
     signature,
@@ -92,30 +45,7 @@ export function constructWebhookEvent(body, signature) {
  * Get customer by email
  */
 export async function getCustomerByEmail(email) {
-  const customers = await stripe.customers.list({
-    email,
-    limit: 1,
-  });
-
+  if (!stripe) return null;
+  const customers = await stripe.customers.list({ email, limit: 1 });
   return customers.data[0] || null;
-}
-
-/**
- * Create or retrieve a customer
- */
-export async function getOrCreateCustomer(email, clerkId) {
-  const existingCustomer = await getCustomerByEmail(email);
-
-  if (existingCustomer) {
-    return existingCustomer;
-  }
-
-  const customer = await stripe.customers.create({
-    email,
-    metadata: {
-      clerkId,
-    },
-  });
-
-  return customer;
 }
